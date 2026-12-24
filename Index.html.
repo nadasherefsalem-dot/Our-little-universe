@@ -1,466 +1,68 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Our Little Universe ✨</title>
-
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Our constellation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&display=swap" rel="stylesheet">
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    background: red !important;
-    min-height: 100vh;
-    color: #fff;
-    font-family: Georgia, serif;
-    overflow-x: hidden;
-}
-
-header {
-    text-align: center;
-    padding: 65px 15px 25px;
-}
-
-h1 {
-    font-size: clamp(35px, 8vw, 58px);
-    font-weight: normal;
-    color: #f5eaff;
-    text-shadow: 0 0 25px #b59aff;
-}
-
-.subtitle {
-    margin-top: 18px;
-    font-size: 16px;
-    color: #c9c4e9;
-    font-style: italic;
-    line-height: 1.7;
-}
-
-#sky {
-    position: relative;
-    width: 100%;
-    height: 500px;
-    overflow: hidden;
-}
-
-.background-star {
-    position: absolute;
-    background: white;
-    border-radius: 50%;
-    animation: twinkle 2.5s infinite alternate;
-    box-shadow: 0 0 6px white;
-}
-
-@keyframes twinkle {
-    from {
-        opacity: .2;
-        transform: scale(.7);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1.4);
-    }
-}
-
-.memory-star {
-    position: absolute;
-    width: 15px;
-    height: 15px;
-    background: #fff6cf;
-    border-radius: 50%;
-    box-shadow: 0 0 12px 5px #f7d9a0,
-                0 0 30px 10px #a58aff;
-    cursor: pointer;
-    z-index: 2;
-    animation: glow 2s infinite alternate;
-}
-
-@keyframes glow {
-    from { box-shadow: 0 0 8px 3px #f7d9a0; }
-    to { box-shadow: 0 0 18px 8px #b49aff; }
-}
-
-svg {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    inset: 0;
-    pointer-events: none;
-}
-
-.constellation-line {
-    stroke: #c4adff;
-    stroke-width: 1.5;
-    opacity: .7;
-}
-
-#empty {
-    position: absolute;
-    top: 45%;
-    width: 100%;
-    text-align: center;
-    color: #aaa8d0;
-    font-style: italic;
-    padding: 15px;
-}
-
-.section {
-    text-align: center;
-    padding: 35px 15px 70px;
-}
-
-.section h2 {
-    font-size: 28px;
-    font-weight: normal;
-    color: #e9dfff;
-    margin-bottom: 12px;
-}
-
-.section p {
-    color: #aaa9d1;
-    margin-bottom: 25px;
-}
-
-form {
-    width: min(90%, 400px);
-    margin: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
-
-input, textarea, select {
-    padding: 14px;
-    border: 1px solid #7773a8;
-    border-radius: 12px;
-    background: #151a37;
-    color: white;
-    font-family: Georgia, serif;
-    font-size: 15px;
-}
-
-textarea {
-    min-height: 100px;
-    resize: vertical;
-}
-
-input::placeholder, textarea::placeholder {
-    color: #aaa8c4;
-}
-
-button {
-    border: none;
-    border-radius: 30px;
-    padding: 14px;
-    background: linear-gradient(135deg, #8b76d0, #c49cdb);
-    color: white;
-    font-size: 16px;
-    font-family: Georgia, serif;
-    cursor: pointer;
-}
-
-button:active {
-    transform: scale(.97);
-}
-
-#popup {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.85);
-    z-index: 10;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
-
-.popup-box {
-    width: min(100%, 370px);
-    background: linear-gradient(145deg,#292b55,#11172e);
-    border: 1px solid #b39ce7;
-    border-radius: 20px;
-    padding: 35px 25px;
-    text-align: center;
-    box-shadow: 0 0 35px #8170c7;
-}
-
-.popup-box h2 {
-    margin-bottom: 20px;
-    font-weight: normal;
-    color: #f4e5ff;
-}
-
-#memory-text {
-    color: #e4dff5;
-    line-height: 1.8;
-    margin-bottom: 20px;
-}
-
-#memory-date, #memory-author {
-    color: #aaa8d0;
-    margin: 10px;
-    font-size: 14px;
-}
-
-footer {
-    text-align: center;
-    color: #aaa4c6;
-    padding: 25px 15px;
-    font-style: italic;
-    font-size: 14px;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <h1>Our Little Universe ✨</h1>
-    <p class="subtitle">
-        Two hearts, two places, one sky full of memories.<br>
-        Every star tells a story.
-    </p>
-</header>
-
-<div id="sky">
-    <svg id="lines"></svg>
-    <div id="empty">
-        Our universe is waiting for its first memories... ✨
-    </div>
-</div>
-
-<div class="section">
-
-    <h2>Plant a star in our sky ⭐</h2>
-
-    <p>
-        A moment worth remembering deserves a place in the universe.
-    </p>
-
-    <form id="form">
-
-        <input
-            id="title"
-            type="text"
-            placeholder="What should we call this memory?"
-            required
-        >
-
-        <textarea
-            id="description"
-            placeholder="Tell the story behind this star..."
-            required
-        ></textarea>
-
-        <input id="date" type="date" required>
-
-        <select id="author">
-            <option value="Me">Added by me 💜</option>
-            <option value="My friend">Added by my friend 💙</option>
-        </select>
-
-        <button type="submit">
-            ✨ Add our memory
-        </button>
-
-    </form>
-
-</div>
-
-<div id="popup">
-    <div class="popup-box">
-
-        <h2 id="memory-title"></h2>
-
-        <p id="memory-text"></p>
-
-        <p id="memory-date"></p>
-
-        <p id="memory-author"></p>
-
-        <button onclick="closeMemory()">
-            Return to our universe ✨
-        </button>
-
-    </div>
-</div>
-
-<footer>
-    No matter the distance, we're under the same sky. 🌙
-</footer>
-
+:root{color-scheme:dark;--bg:#111a3a;--sky:#070b1f;--ink:#eef0ff;--line:#7f8bc7}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.4 "Cormorant Garamond",Georgia,serif;padding:calc(16px + env(safe-area-inset-top,0px)) 14px calc(20px + env(safe-area-inset-bottom,0px))}
+main{max-width:520px;margin:auto;text-align:center}
+h1{margin:0}
+svg{width:100%;background:var(--sky);border-radius:50% 50% 16px 16px/30% 30% 16px 16px;cursor:crosshair;touch-action:manipulation}
+g{cursor:pointer}
+form{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
+input,select,button{font:inherit;color:inherit;background:var(--sky);border:1px solid var(--line);border-radius:8px;padding:8px}
+#what{flex:1 1 100%}
+#info{min-height:3em;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>Our constellation</h1>
+<p id="status">Waiting for nightfall…</p>
+<svg id="sky" viewBox="0 0 100 100" aria-label="Night sky"></svg>
+<p id="info">Tap the sky to choose a spot. Tap a star to read its memory.</p>
+<form id="f">
+<input id="what" placeholder="A memory for this star" maxlength="120" required aria-label="Memory">
+<input id="who" placeholder="Your name" maxlength="20" required aria-label="Your name">
+<select id="color" aria-label="Star color"><option value="#ffe08a">Gold</option><option value="#ff9fc4">Rose</option><option value="#8fe3ff">Ice blue</option></select>
+<button id="add" disabled>Place star</button>
+</form>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-
-const sky = document.getElementById("sky");
-const lines = document.getElementById("lines");
-const empty = document.getElementById("empty");
-
-let memories = JSON.parse(
-    localStorage.getItem("universeMemories") || "[]"
-);
-
-// Background stars
-
-for (let i = 0; i < 150; i++) {
-
-    const star = document.createElement("div");
-
-    star.className = "background-star";
-
-    const size = Math.random() * 3 + 1;
-
-    star.style.width = size + "px";
-    star.style.height = size + "px";
-
-    star.style.left = Math.random() * 100 + "%";
-    star.style.top = Math.random() * 100 + "%";
-
-    star.style.animationDelay = Math.random() * 3 + "s";
-
-    sky.appendChild(star);
-
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+let spot=null,items=[];
+const el=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function draw(){
+ const s=$('sky');s.replaceChildren();
+ for(let i=0;i<70;i++)s.append(el('circle',{cx:(i*37.7)%100,cy:(i*61.3)%100,r:.2,fill:'#667'}));
+ if(items.length>1)s.append(el('polyline',{points:items.map(x=>+x.x+','+ +x.y).join(' '),fill:'none',stroke:'#7f8bc7','stroke-width':.3}));
+ for(const x of items){
+  const g=el('g',{tabindex:0,role:'button','aria-label':x.what});
+  g.append(el('circle',{cx:+x.x,cy:+x.y,r:4,fill:'transparent'}),el('circle',{cx:+x.x,cy:+x.y,r:1.4,fill:/^#[0-9a-f]{6}$/i.test(x.color)?x.color:'#ffe08a'}));
+  const show=e=>{e.stopPropagation();$('info').textContent='“'+x.what+'” from '+x.who};
+  g.onclick=show;g.onkeydown=e=>{if(e.key=='Enter')show(e)};
+  s.append(g);
+ }
+ if(spot)s.append(el('circle',{cx:spot.x,cy:spot.y,r:2,fill:'none',stroke:'#fff','stroke-width':.4}));
 }
+$('sky').onclick=e=>{const s=$('sky'),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(s.getScreenCTM().inverse());spot={x:Math.round(p.x),y:Math.round(p.y)};draw()};
+draw();
 
-// Draw memories
-
-function drawSky() {
-
-    document.querySelectorAll(".memory-star").forEach(
-        star => star.remove()
-    );
-
-    lines.innerHTML = "";
-
-    empty.style.display = memories.length ? "none" : "block";
-
-    const width = sky.clientWidth;
-    const height = sky.clientHeight;
-
-    const positions = [];
-
-    memories.forEach((memory, index) => {
-
-        const x = memory.x * width;
-        const y = memory.y * height;
-
-        positions.push({x, y});
-
-        const star = document.createElement("div");
-
-        star.className = "memory-star";
-
-        star.style.left = `calc(${memory.x * 100}% - 7px)`;
-        star.style.top = `calc(${memory.y * 100}% - 7px)`;
-
-        star.onclick = () => showMemory(index);
-
-        sky.appendChild(star);
-
-    });
-
-    for (let i = 0; i < positions.length - 1; i++) {
-
-        const line = document.createElementNS(
-            "http://www.w3.org/2000/svg",
-            "line"
-        );
-
-        line.setAttribute("x1", positions[i].x);
-        line.setAttribute("y1", positions[i].y);
-
-        line.setAttribute("x2", positions[i + 1].x);
-        line.setAttribute("y2", positions[i + 1].y);
-
-        line.setAttribute("class", "constellation-line");
-
-        lines.appendChild(line);
-
-    }
-
+// PASTE YOUR FIREBASE DATABASE URL BETWEEN THE QUOTES
+const DATABASE_URL='';
+if(!location.hash)location.hash=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
+addEventListener('hashchange',()=>location.reload());
+const fail=()=>$('status').textContent='That didn’t save or load. Check your database URL and rules.';
+if(!DATABASE_URL)$('status').textContent='Add your Firebase database URL in index.html to start.';
+else{
+ firebase.initializeApp({databaseURL:DATABASE_URL});
+ const ref=firebase.database().ref('sky/'+location.hash.slice(1));
+ ref.on('value',s=>{items=Object.values(s.val()||{}).sort((a,b)=>a.at-b.at);
+  $('status').textContent=items.length?'Stars in your sky: '+items.length:'Your sky is empty. Place the first star.';draw()},fail);
+ $('add').disabled=false;
 }
-
-// Save memories
-
-function saveMemories() {
-
-    localStorage.setItem(
-        "universeMemories",
-        JSON.stringify(memories)
-    );
-
-}
-
-// Add memory
-
-document.getElementById("form").addEventListener(
-    "submit",
-    function(event) {
-
-        event.preventDefault();
-
-        const memory = {
-
-            title: document.getElementById("title").value,
-
-            description: document.getElementById("description").value,
-
-            date: document.getElementById("date").value,
-
-            author: document.getElementById("author").value,
-
-            x: 0.08 + Math.random() * 0.84,
-
-            y: 0.08 + Math.random() * 0.84
-
-        };
-
-        memories.push(memory);
-
-        saveMemories();
-
-        drawSky();
-
-        this.reset();
-
-    }
-);
-
-// Open memory
-
-function showMemory(index) {
-
-    const memory = memories[index];
-
-    document.getElementById("memory-title").textContent =
-        "✦ " + memory.title;
-
-    document.getElementById("memory-text").textContent =
-        memory.description;
-
-    document.getElementById("memory-date").textContent =
-        "📅 " + memory.date;
-
-    document.getElementById("memory-author").textContent =
-        "💌 Added by " + memory.author;
-
-    document.getElementById("popup").style.display = "flex";
-
-}
-
-function closeMemory() {
-
-    document.getElementById("popup").style.display = "none";
-
-}
-
-drawSky();
-
-</script>
-
-</body>
-</html>
+$('f').onsubmit=async e=>{e.preventDefault();
+ const what=$('what').value.trim(),who=$('who').value.trim();if(!what||!who||!DATABASE_URL)return;
+ const p=spot||{x:15+Math.round(Math.random()*70),y:15+Math.round(Math.random()*70)};
+ try{await firebase.database().ref('sky/'+location.hash.slice(1)).push({...p,what,who,color:$('color').value,at:Date.now()});spot=null;$('what').value='';draw()}catch(e){fail()}};
+</script></body></html>
