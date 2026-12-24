@@ -3,50 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Our Little Universe ✨</title>
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
-    background: radial-gradient(ellipse at bottom, #172447 0%, #090d20 60%, #030611 100%);
-    color: white;
-    font-family: Georgia, serif;
     min-height: 100vh;
+    background: radial-gradient(ellipse at bottom, #202c59 0%, #10152f 55%, #050816 100%);
+    color: #fff;
+    font-family: Georgia, serif;
     overflow-x: hidden;
 }
 
 header {
     text-align: center;
-    padding: 55px 20px 20px;
-    position: relative;
-    z-index: 2;
+    padding: 65px 15px 25px;
 }
 
 h1 {
-    font-size: clamp(32px, 7vw, 55px);
+    font-size: clamp(35px, 8vw, 58px);
     font-weight: normal;
-    letter-spacing: 3px;
-    color: #f4e9ff;
-    text-shadow: 0 0 20px #a88bff;
+    color: #f5eaff;
+    text-shadow: 0 0 25px #b59aff;
 }
 
 .subtitle {
-    margin-top: 15px;
-    color: #c5c2e9;
+    margin-top: 18px;
     font-size: 16px;
+    color: #c9c4e9;
     font-style: italic;
+    line-height: 1.7;
 }
 
 #sky {
     position: relative;
     width: 100%;
-    height: 65vh;
-    min-height: 400px;
+    height: 500px;
     overflow: hidden;
 }
 
@@ -54,72 +52,77 @@ h1 {
     position: absolute;
     background: white;
     border-radius: 50%;
-    animation: twinkle 3s infinite alternate;
+    animation: twinkle 2.5s infinite alternate;
+    box-shadow: 0 0 6px white;
 }
 
 @keyframes twinkle {
-    from { opacity: 0.2; transform: scale(0.7); }
-    to { opacity: 1; transform: scale(1.3); }
+    from {
+        opacity: .2;
+        transform: scale(.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
 }
 
 .memory-star {
     position: absolute;
-    width: 13px;
-    height: 13px;
-    background: #fff4c7;
+    width: 15px;
+    height: 15px;
+    background: #fff6cf;
     border-radius: 50%;
+    box-shadow: 0 0 12px 5px #f7d9a0,
+                0 0 30px 10px #a58aff;
     cursor: pointer;
-    box-shadow: 0 0 10px 4px #fff0b0,
-                0 0 25px 8px #b5a0ff;
-    transition: transform 0.3s;
     z-index: 2;
+    animation: glow 2s infinite alternate;
 }
 
-.memory-star:hover {
-    transform: scale(1.8);
+@keyframes glow {
+    from { box-shadow: 0 0 8px 3px #f7d9a0; }
+    to { box-shadow: 0 0 18px 8px #b49aff; }
 }
 
 svg {
     position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
+    inset: 0;
     pointer-events: none;
 }
 
 .constellation-line {
-    stroke: #b9a7ff;
-    stroke-width: 1;
-    opacity: 0.55;
+    stroke: #c4adff;
+    stroke-width: 1.5;
+    opacity: .7;
 }
 
-#empty-message {
+#empty {
     position: absolute;
     top: 45%;
     width: 100%;
     text-align: center;
     color: #aaa8d0;
     font-style: italic;
-    pointer-events: none;
-    padding: 20px;
+    padding: 15px;
 }
 
-.add-section {
+.section {
     text-align: center;
-    padding: 20px 20px 60px;
-    position: relative;
-    z-index: 3;
+    padding: 35px 15px 70px;
 }
 
-.add-section h2 {
+.section h2 {
+    font-size: 28px;
     font-weight: normal;
-    font-size: 25px;
-    margin-bottom: 10px;
-    color: #e5dcff;
+    color: #e9dfff;
+    margin-bottom: 12px;
 }
 
-.add-section p {
-    color: #aaa8ca;
+.section p {
+    color: #aaa9d1;
     margin-bottom: 25px;
 }
 
@@ -128,92 +131,86 @@ form {
     margin: auto;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 13px;
 }
 
 input, textarea, select {
-    padding: 13px;
-    border-radius: 10px;
-    border: 1px solid #7770a8;
-    background: #151a35;
+    padding: 14px;
+    border: 1px solid #7773a8;
+    border-radius: 12px;
+    background: #151a37;
     color: white;
-    font-family: inherit;
+    font-family: Georgia, serif;
     font-size: 15px;
-    outline: none;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
 }
 
 input::placeholder, textarea::placeholder {
     color: #aaa8c4;
 }
 
-textarea {
-    resize: vertical;
-    min-height: 85px;
-}
-
 button {
-    background: linear-gradient(135deg, #8c75cf, #c19bdc);
-    color: white;
-    padding: 13px;
     border: none;
-    border-radius: 25px;
+    border-radius: 30px;
+    padding: 14px;
+    background: linear-gradient(135deg, #8b76d0, #c49cdb);
+    color: white;
     font-size: 16px;
+    font-family: Georgia, serif;
     cursor: pointer;
-    transition: 0.3s;
 }
 
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 0 20px #9279da;
+button:active {
+    transform: scale(.97);
 }
 
-#memory-popup {
+#popup {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(2, 4, 15, 0.85);
+    background: rgba(0,0,0,.85);
     z-index: 10;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     padding: 20px;
 }
 
-.popup-content {
-    background: linear-gradient(145deg, #25264a, #10162e);
-    border: 1px solid #a998db;
+.popup-box {
+    width: min(100%, 370px);
+    background: linear-gradient(145deg,#292b55,#11172e);
+    border: 1px solid #b39ce7;
     border-radius: 20px;
     padding: 35px 25px;
-    width: min(90%, 380px);
     text-align: center;
-    box-shadow: 0 0 35px #7864c5;
+    box-shadow: 0 0 35px #8170c7;
 }
 
-.popup-content h2 {
-    color: #f3e6ff;
+.popup-box h2 {
+    margin-bottom: 20px;
     font-weight: normal;
+    color: #f4e5ff;
+}
+
+#memory-text {
+    color: #e4dff5;
+    line-height: 1.8;
     margin-bottom: 20px;
 }
 
-#popup-memory {
-    color: #e3ddf7;
-    line-height: 1.7;
-    margin-bottom: 20px;
-}
-
-#popup-date, #popup-author {
+#memory-date, #memory-author {
     color: #aaa8d0;
-    margin: 8px 0;
+    margin: 10px;
     font-size: 14px;
-}
-
-.close {
-    margin-top: 15px;
 }
 
 footer {
     text-align: center;
-    padding: 20px;
-    color: #777795;
+    color: #aaa4c6;
+    padding: 25px 15px;
     font-style: italic;
     font-size: 14px;
 }
@@ -225,26 +222,32 @@ footer {
 <header>
     <h1>Our Little Universe ✨</h1>
     <p class="subtitle">
-        Two hearts, two places, one sky full of memories.
+        Two hearts, two places, one sky full of memories.<br>
+        Every star tells a story.
     </p>
 </header>
 
 <div id="sky">
-    <svg id="connections"></svg>
-    <div id="empty-message">
-        Our sky is waiting for its first stars... ✨
+    <svg id="lines"></svg>
+    <div id="empty">
+        Our universe is waiting for its first memories... ✨
     </div>
 </div>
 
-<section class="add-section">
-    <h2>Add a little memory ⭐</h2>
-    <p>Every memory deserves its own star.</p>
+<div class="section">
 
-    <form id="memory-form">
+    <h2>Plant a star in our sky ⭐</h2>
+
+    <p>
+        A moment worth remembering deserves a place in the universe.
+    </p>
+
+    <form id="form">
+
         <input
-            type="text"
             id="title"
-            placeholder="Give your memory a name..."
+            type="text"
+            placeholder="What should we call this memory?"
             required
         >
 
@@ -254,95 +257,112 @@ footer {
             required
         ></textarea>
 
-        <input
-            type="date"
-            id="date"
-            required
-        >
+        <input id="date" type="date" required>
 
         <select id="author">
-            <option value="Me">Added by me</option>
-            <option value="My friend">Added by my friend</option>
+            <option value="Me">Added by me 💜</option>
+            <option value="My friend">Added by my friend 💙</option>
         </select>
 
-        <button type="submit">✨ Add to our universe</button>
-    </form>
-</section>
+        <button type="submit">
+            ✨ Add our memory
+        </button>
 
-<div id="memory-popup">
-    <div class="popup-content">
-        <h2 id="popup-title"></h2>
-        <p id="popup-memory"></p>
-        <p id="popup-date"></p>
-        <p id="popup-author"></p>
-        <button class="close" onclick="closePopup()">Back to our sky ✨</button>
+    </form>
+
+</div>
+
+<div id="popup">
+    <div class="popup-box">
+
+        <h2 id="memory-title"></h2>
+
+        <p id="memory-text"></p>
+
+        <p id="memory-date"></p>
+
+        <p id="memory-author"></p>
+
+        <button onclick="closeMemory()">
+            Return to our universe ✨
+        </button>
+
     </div>
 </div>
 
 <footer>
-    No matter how far apart we are, we look at the same stars. 💜
+    No matter the distance, we're under the same sky. 🌙
 </footer>
 
 <script>
 
 const sky = document.getElementById("sky");
-const svg = document.getElementById("connections");
-const emptyMessage = document.getElementById("empty-message");
+const lines = document.getElementById("lines");
+const empty = document.getElementById("empty");
 
-let memories = JSON.parse(localStorage.getItem("ourMemories") || "[]");
+let memories = JSON.parse(
+    localStorage.getItem("universeMemories") || "[]"
+);
 
-// Create random background stars
-for (let i = 0; i < 110; i++) {
+// Background stars
+
+for (let i = 0; i < 150; i++) {
+
     const star = document.createElement("div");
+
     star.className = "background-star";
+
+    const size = Math.random() * 3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
 
     star.style.left = Math.random() * 100 + "%";
     star.style.top = Math.random() * 100 + "%";
 
-    const size = Math.random() * 3 + 1;
-    star.style.width = size + "px";
-    star.style.height = size + "px";
-
-    star.style.animationDelay = Math.random() * 4 + "s";
+    star.style.animationDelay = Math.random() * 3 + "s";
 
     sky.appendChild(star);
+
 }
+
+// Draw memories
 
 function drawSky() {
 
-    document.querySelectorAll(".memory-star").forEach(star => star.remove());
+    document.querySelectorAll(".memory-star").forEach(
+        star => star.remove()
+    );
 
-    svg.innerHTML = "";
+    lines.innerHTML = "";
 
-    emptyMessage.style.display = memories.length ? "none" : "block";
+    empty.style.display = memories.length ? "none" : "block";
 
     const width = sky.clientWidth;
     const height = sky.clientHeight;
 
-    let positions = [];
+    const positions = [];
 
     memories.forEach((memory, index) => {
 
-        let x = memory.x * width;
-        let y = memory.y * height;
+        const x = memory.x * width;
+        const y = memory.y * height;
 
         positions.push({x, y});
 
         const star = document.createElement("div");
+
         star.className = "memory-star";
 
-        star.style.left = `calc(${memory.x * 100}% - 6px)`;
-        star.style.top = `calc(${memory.y * 100}% - 6px)`;
+        star.style.left = `calc(${memory.x * 100}% - 7px)`;
+        star.style.top = `calc(${memory.y * 100}% - 7px)`;
 
-        star.title = memory.title;
-
-        star.onclick = () => openPopup(index);
+        star.onclick = () => showMemory(index);
 
         sky.appendChild(star);
 
     });
 
-    // Connect the stars in order
     for (let i = 0; i < positions.length - 1; i++) {
 
         const line = document.createElementNS(
@@ -352,58 +372,91 @@ function drawSky() {
 
         line.setAttribute("x1", positions[i].x);
         line.setAttribute("y1", positions[i].y);
+
         line.setAttribute("x2", positions[i + 1].x);
         line.setAttribute("y2", positions[i + 1].y);
 
-        line.classList.add("constellation-line");
+        line.setAttribute("class", "constellation-line");
 
-        svg.appendChild(line);
+        lines.appendChild(line);
+
     }
+
 }
+
+// Save memories
 
 function saveMemories() {
-    localStorage.setItem("ourMemories", JSON.stringify(memories));
+
+    localStorage.setItem(
+        "universeMemories",
+        JSON.stringify(memories)
+    );
+
 }
 
-document.getElementById("memory-form").addEventListener("submit", function(e) {
+// Add memory
 
-    e.preventDefault();
+document.getElementById("form").addEventListener(
+    "submit",
+    function(event) {
 
-    const memory = {
-        title: document.getElementById("title").value,
-        description: document.getElementById("description").value,
-        date: document.getElementById("date").value,
-        author: document.getElementById("author").value,
-        x: 0.08 + Math.random() * 0.84,
-        y: 0.08 + Math.random() * 0.84
-    };
+        event.preventDefault();
 
-    memories.push(memory);
+        const memory = {
 
-    saveMemories();
-    drawSky();
+            title: document.getElementById("title").value,
 
-    this.reset();
+            description: document.getElementById("description").value,
 
-});
+            date: document.getElementById("date").value,
 
-function openPopup(index) {
+            author: document.getElementById("author").value,
+
+            x: 0.08 + Math.random() * 0.84,
+
+            y: 0.08 + Math.random() * 0.84
+
+        };
+
+        memories.push(memory);
+
+        saveMemories();
+
+        drawSky();
+
+        this.reset();
+
+    }
+);
+
+// Open memory
+
+function showMemory(index) {
 
     const memory = memories[index];
 
-    document.getElementById("popup-title").textContent = "✦ " + memory.title;
-    document.getElementById("popup-memory").textContent = memory.description;
-    document.getElementById("popup-date").textContent = "📅 " + memory.date;
-    document.getElementById("popup-author").textContent = "💌 Added by " + memory.author;
+    document.getElementById("memory-title").textContent =
+        "✦ " + memory.title;
 
-    document.getElementById("memory-popup").style.display = "flex";
+    document.getElementById("memory-text").textContent =
+        memory.description;
+
+    document.getElementById("memory-date").textContent =
+        "📅 " + memory.date;
+
+    document.getElementById("memory-author").textContent =
+        "💌 Added by " + memory.author;
+
+    document.getElementById("popup").style.display = "flex";
+
 }
 
-function closePopup() {
-    document.getElementById("memory-popup").style.display = "none";
-}
+function closeMemory() {
 
-window.addEventListener("resize", drawSky);
+    document.getElementById("popup").style.display = "none";
+
+}
 
 drawSky();
 
