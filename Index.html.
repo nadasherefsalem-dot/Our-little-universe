@@ -49,7 +49,7 @@ $('sky').onclick=e=>{const s=$('sky'),p=new DOMPoint(e.clientX,e.clientY).matrix
 draw();
 
 // PASTE YOUR FIREBASE DATABASE URL BETWEEN THE QUOTES
-const DATABASE_URL='';
+const DATABASE_URL='https://your-project-default-rtdb.firebaseio.com';
 if(!location.hash)location.hash=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2);
 addEventListener('hashchange',()=>location.reload());
 const fail=()=>$('status').textContent='That didn’t save or load. Check your database URL and rules.';
