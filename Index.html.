@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe ✨</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: radial-gradient(ellipse at bottom, #172447 0%, #090d20 60%, #030611 100%);
+    color: white;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    text-align: center;
+    padding: 55px 20px 20px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 55px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    color: #f4e9ff;
+    text-shadow: 0 0 20px #a88bff;
+}
+
+.subtitle {
+    margin-top: 15px;
+    color: #c5c2e9;
+    font-size: 16px;
+    font-style: italic;
+}
+
+#sky {
+    position: relative;
+    width: 100%;
+    height: 65vh;
+    min-height: 400px;
+    overflow: hidden;
+}
+
+.background-star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+.memory-star {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    background: #fff4c7;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px 4px #fff0b0,
+                0 0 25px 8px #b5a0ff;
+    transition: transform 0.3s;
+    z-index: 2;
+}
+
+.memory-star:hover {
+    transform: scale(1.8);
+}
+
+svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.constellation-line {
+    stroke: #b9a7ff;
+    stroke-width: 1;
+    opacity: 0.55;
+}
+
+#empty-message {
+    position: absolute;
+    top: 45%;
+    width: 100%;
+    text-align: center;
+    color: #aaa8d0;
+    font-style: italic;
+    pointer-events: none;
+    padding: 20px;
+}
+
+.add-section {
+    text-align: center;
+    padding: 20px 20px 60px;
+    position: relative;
+    z-index: 3;
+}
+
+.add-section h2 {
+    font-weight: normal;
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: #e5dcff;
+}
+
+.add-section p {
+    color: #aaa8ca;
+    margin-bottom: 25px;
+}
+
+form {
+    width: min(90%, 400px);
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input, textarea, select {
+    padding: 13px;
+    border-radius: 10px;
+    border: 1px solid #7770a8;
+    background: #151a35;
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #aaa8c4;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+button {
+    background: linear-gradient(135deg, #8c75cf, #c19bdc);
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px #9279da;
+}
+
+#memory-popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 4, 15, 0.85);
+    z-index: 10;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.popup-content {
+    background: linear-gradient(145deg, #25264a, #10162e);
+    border: 1px solid #a998db;
+    border-radius: 20px;
+    padding: 35px 25px;
+    width: min(90%, 380px);
+    text-align: center;
+    box-shadow: 0 0 35px #7864c5;
+}
+
+.popup-content h2 {
+    color: #f3e6ff;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+#popup-memory {
+    color: #e3ddf7;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+#popup-date, #popup-author {
+    color: #aaa8d0;
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.close {
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777795;
+    font-style: italic;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Our Little Universe ✨</h1>
+    <p class="subtitle">
+        Two hearts, two places, one sky full of memories.
+    </p>
+</header>
+
+<div id="sky">
+    <svg id="connections"></svg>
+    <div id="empty-message">
+        Our sky is waiting for its first stars... ✨
+    </div>
+</div>
+
+<section class="add-section">
+    <h2>Add a little memory ⭐</h2>
+    <p>Every memory deserves its own star.</p>
+
+    <form id="memory-form">
+        <input
+            type="text"
+            id="title"
+            placeholder="Give your memory a name..."
+            required
+        >
+
+        <textarea
+            id="description"
+            placeholder="Tell the story behind this star..."
+            required
+        ></textarea>
+
+        <input
+            type="date"
+            id="date"
+            required
+        >
+
+        <select id="author">
+            <option value="Me">Added by me</option>
+            <option value="My friend">Added by my friend</option>
+        </select>
+
+        <button type="submit">✨ Add to our universe</button>
+    </form>
+</section>
+
+<div id="memory-popup">
+    <div class="popup-content">
+        <h2 id="popup-title"></h2>
+        <p id="popup-memory"></p>
+        <p id="popup-date"></p>
+        <p id="popup-author"></p>
+        <button class="close" onclick="closePopup()">Back to our sky ✨</button>
+    </div>
+</div>
+
+<footer>
+    No matter how far apart we are, we look at the same stars. 💜
+</footer>
+
+<script>
+
+const sky = document.getElementById("sky");
+const svg = document.getElementById("connections");
+const emptyMessage = document.getElementById("empty-message");
+
+let memories = JSON.parse(localStorage.getItem("ourMemories") || "[]");
+
+// Create random background stars
+for (let i = 0; i < 110; i++) {
+    const star = document.createElement("div");
+    star.className = "background-star";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    const size = Math.random() * 3 + 1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.animationDelay = Math.random() * 4 + "s";
+
+    sky.appendChild(star);
+}
+
+function drawSky() {
+
+    document.querySelectorAll(".memory-star").forEach(star => star.remove());
+
+    svg.innerHTML = "";
+
+    emptyMessage.style.display = memories.length ? "none" : "block";
+
+    const width = sky.clientWidth;
+    const height = sky.clientHeight;
+
+    let positions = [];
+
+    memories.forEach((memory, index) => {
+
+        let x = memory.x * width;
+        let y = memory.y * height;
+
+        positions.push({x, y});
+
+        const star = document.createElement("div");
+        star.className = "memory-star";
+
+        star.style.left = `calc(${memory.x * 100}% - 6px)`;
+        star.style.top = `calc(${memory.y * 100}% - 6px)`;
+
+        star.title = memory.title;
+
+        star.onclick = () => openPopup(index);
+
+        sky.appendChild(star);
+
+    });
+
+    // Connect the stars in order
+    for (let i = 0; i < positions.length - 1; i++) {
+
+        const line = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "line"
+        );
+
+        line.setAttribute("x1", positions[i].x);
+        line.setAttribute("y1", positions[i].y);
+        line.setAttribute("x2", positions[i + 1].x);
+        line.setAttribute("y2", positions[i + 1].y);
+
+        line.classList.add("constellation-line");
+
+        svg.appendChild(line);
+    }
+}
+
+function saveMemories() {
+    localStorage.setItem("ourMemories", JSON.stringify(memories));
+}
+
+document.getElementById("memory-form").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const memory = {
+        title: document.getElementById("title").value,
+        description: document.getElementById("description").value,
+        date: document.getElementById("date").value,
+        author: document.getElementById("author").value,
+        x: 0.08 + Math.random() * 0.84,
+        y: 0.08 + Math.random() * 0.84
+    };
+
+    memories.push(memory);
+
+    saveMemories();
+    drawSky();
+
+    this.reset();
+
+});
+
+function openPopup(index) {
+
+    const memory = memories[index];
+
+    document.getElementById("popup-title").textContent = "✦ " + memory.title;
+    document.getElementById("popup-memory").textContent = memory.description;
+    document.getElementById("popup-date").textContent = "📅 " + memory.date;
+    document.getElementById("popup-author").textContent = "💌 Added by " + memory.author;
+
+    document.getElementById("memory-popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("memory-popup").style.display = "none";
+}
+
+window.addEventListener("resize", drawSky);
+
+drawSky();
+
+</script>
+
+</body>
+</html>
