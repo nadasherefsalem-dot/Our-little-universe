@@ -14,8 +14,8 @@
 }
 
 body {
+    background: red !important;
     min-height: 100vh;
-    background: radial-gradient(ellipse at bottom, #202c59 0%, #10152f 55%, #050816 100%);
     color: #fff;
     font-family: Georgia, serif;
     overflow-x: hidden;
